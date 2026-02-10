@@ -1,0 +1,15 @@
+//@version=5
+indicator("M2 + FVG + BOS by MK", overlay=true, max_lines_count=500, max_boxes_count=300, max_labels_count=200)
+
+// ===== Perf / Window (bars-based) =====
+grpPerf = "Performance / Window"
+barsWindow = input.int(3000, "Only last N bars", minval=200, maxval=50000, group=grpPerf)
+leftIdx = math.max(0, bar_index - barsWindow)
+inWinOff(off) => (bar_index - off) >= leftIdx
+
+// ===== M2 settings =====
+grpM2 = "M2"
+lookbackM2   = input.int(6, "M2 lookback (bars to scan)", minval=1, maxval=20, group=grpM2)
+showM2       = input.bool(true, "Show M2 markers/zones", group=grpM2)
+
+// Reference PineScript indicator for M2 + FVG + BOS strategy
